@@ -1,0 +1,20 @@
+import React, { useState } from "react";
+import Register from "./Register";
+import Login from "./Login";
+import Dashboard from "./Dashboard";
+
+export default function App() {
+  const [page, setPage] = useState("login");
+
+  return (
+    <div style={{ padding: "20px" }}>
+      <button onClick={() => setPage("login")}>Login</button>
+      <button onClick={() => setPage("register")}>Register</button>
+      <button onClick={() => setPage("dashboard")}>Dashboard</button>
+
+      {page === "login" && <Login />}
+      {page === "register" && <Register />}
+      {page === "dashboard" && <Dashboard />}
+    </div>
+  );
+}
